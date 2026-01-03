@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terima Kasih Kamu</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Quicksand', sans-serif;
+      background: #fff0f5;
+      color: #444;
+      overflow-x: hidden;
+    }
+    .slider {
+      display: flex;
+      width: 500vw;
+      transition: transform 0.6s ease;
+    }
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      padding: 40px 20px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+    .slide:nth-child(1) { background: #ffe4ec; }
+    .slide:nth-child(2) { background: #fff5f8; }
+    .slide:nth-child(3) { background: #ffeef4; }
+    .slide:nth-child(4) { background: #fff7fa; }
+    .slide:nth-child(5) { background: #ffeaf1; }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 14px;
+      color: #e75480;
+    }
+    p {
+      font-size: 17px;
+      max-width: 520px;
+    }
+    button {
+      margin-top: 18px;
+      padding: 10px 22px;
+      background: #ffb6c1;
+      border: none;
+      border-radius: 22px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:hover { background: #ff9eb5; }
+
+    .nav {
+      position: fixed;
+      bottom: 18px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 10;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      background: #ffc0cb;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .dot.active { background: #e75480; }
+
+    .heart {
+      position: absolute;
+      bottom: 0;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.6;
+    }
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120vh); }
+    }
+
+    .comments {
+      width: 100%;
+      max-width: 500px;
+      margin-top: 16px;
+    }
+    input, textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      padding: 10px;
+      box-sizing: border-box;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    textarea { height: 70px; }
+
+    .comment {
+      background: #ffffff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .reactions span {
+      cursor: pointer;
+      margin-right: 6px;
+    }
+
+    .music-control {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      background: #ffb6c1;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .fullscreen {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      background: #ffb6c1;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 24px; }
+      p { font-size: 15px; }
+    }
+    .foto-kenangan {
+      width: 140px;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid #ffd1dc;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: pulse 3s ease-in-out infinite;
+    }
+    .foto-kenangan:hover,
+    .foto-kenangan:active {
+      transform: scale(1.12);
+      box-shadow: 0 12px 24px rgba(231,84,128,0.35);
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(231,84,128,0.25); }
+      50% { box-shadow: 0 0 0 10px rgba(231,84,128,0); }
+      100% { box-shadow: 0 0 0 0 rgba(231,84,128,0); }
+    }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="Taylor Swift-Back To December.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-control" onclick="toggleMusic()">Musik</div>
+<div class="fullscreen" onclick="goFullscreen()">Layar</div>
+
+<div class="slider" id="slider">
+
+  <section class="slide">
+    <h1>Hai <span id="namaPasangan">Kamu</span></h1>
+    <p>Aku bikin ini khusus buat kamu. Pelan-pelan ya bacanya.</p>
+    <p>Untuk kamu, Defina Ramadhani.</p>
+    <button onclick="setNama()">Mulai</button>
+  </section>
+
+  <section class="slide">
+    <h1>Makasih Udah Bertahan</h1>
+    <p>Terima kasih karena sudah mencintai aku dengan cara yang lembut dan sabar. Hadir kamu pelan-pelan ngasih warna di hidup aku yang dulu terasa kosong.</p>
+    <p>Kamu memilih tetap di sini. Di saat aku lagi capek sama diri sendiri dan sering bikin kamu ikut lelah.</p>
+    <p>Aku tau aku belum jadi yang terbaik. Tapi satu hal yang pasti, aku selalu ingin belajar jadi lebih baik selama itu untuk kamu.</p>
+    <p>Semoga setiap hari sama aku, hati kamu ngerasa dipeluk. Ngerasa ditemani. Ngerasa gak sendirian.</p>
+    <p>Kalau nanti dunia terasa berat, jangan jalan sendiri ya. Pegang tangan aku.</p>
+    <button onclick="nextSlide()">Terus</button>
+  </section>
+
+  <section class="slide">
+    <h1>Kenangan Kita</h1>
+    <p>Beberapa momen kecil yang selalu aku simpan. Sebenernya masih banyak banget foto dan moment kita, bukan cuma yang ini. Aku pengen masukin semuanya, semua hal kecil yang pernah kita lewatin dan aku abadikan. Tapi kalau semuanya aku masukin, websitenya bisa meleduk karena kebanyakan moment indah hehe. Jadi aku pilih beberapa yang paling bikin aku senyum setiap ngeliatnya. Kalau suatu hari kamu capek, ingat ya, di sini ada aku yang selalu milih kamu, hari ini, besok, dan seterusnya.</p>
+    <div style="display:flex;gap:14px;margin-top:14px;">
+      <img src="IMG_0150.JPG" class="foto-kenangan">
+      <img src="IMG_0151.JPG" class="foto-kenangan">
+      <img src="IMG_0152.JPG" class="foto-kenangan">
+    </div>
+    <button onclick="nextSlide()">Ingat</button>
+  </section>
+
+  <section class="slide">
+    <h1>Tulis Pesan Kamu</h1>
+    <div class="comments">
+      <input id="nameInput" placeholder="Nama kamu" />
+      <textarea id="commentInput" placeholder="Tulis pesan manis"></textarea>
+      <button onclick="addComment()">Kirim</button>
+      <div id="commentList"></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h1>Aku Bersyukur Punya <span id="namaAkhir">Kamu</span></h1>
+    <p>Terima kasih sudah bertahan sejauh ini sama aku.</p>
+    <p style="margin-top:12px;">Dengan tulus,</p>
+    <p style="font-weight:bold;">Dzaki</p>
+    <button onclick="shareLink()">Bagikan</button>
+  </section>
+
+</div>
+
+<div class="nav">
+  <div class="dot active" onclick="goToSlide(0)"></div>
+  <div class="dot" onclick="goToSlide(1)"></div>
+  <div class="dot" onclick="goToSlide(2)"></div>
+  <div class="dot" onclick="goToSlide(3)"></div>
+  <div class="dot" onclick="goToSlide(4)"></div>
+</div>
+
+<script>
+  let romanticStarted = false;
+  let currentSlide = 0;
+  const slider = document.getElementById('slider');
+  const dots = document.querySelectorAll('.dot');
+  const music = document.getElementById('bgMusic');
+
+  function updateSlider() {
+    slider.style.transform = `translateX(-${currentSlide * 100}vw)`;
+    dots.forEach((d,i)=>d.classList.toggle('active', i===currentSlide));
+  }
+
+  function setNama() {
+    const nama = 'Defina Ramadhani';
+    document.getElementById('namaPasangan').textContent = nama;
+    document.getElementById('namaAkhir').textContent = nama;
+    nextSlide();
+  }
+
+  function nextSlide() {
+    if (!romanticStarted) {
+      music.volume = 0;
+      music.play();
+      let v = 0;
+      const fade = setInterval(()=>{
+        v += 0.05;
+        music.volume = Math.min(v, 0.5);
+        if (v >= 0.5) clearInterval(fade);
+      }, 200);
+      romanticStarted = true;
+    }
+    currentSlide = Math.min(currentSlide + 1, 4);
+    updateSlider();
+  }
+
+  function goToSlide(i) {
+    currentSlide = i;
+    updateSlider();
+  }
+
+  function toggleMusic() {
+    if (music.paused) music.play(); else music.pause();
+  }
+
+  function goFullscreen() {
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    }
+  }
+
+  function addComment() {
+    const name = document.getElementById('nameInput').value || 'Anonim';
+    const text = document.getElementById('commentInput').value.trim();
+    if (!text) return;
+    const div = document.createElement('div');
+    div.className = 'comment';
+    div.innerHTML = `<strong>${name}</strong><br>${text}<div class='reactions'><span onclick='react(this)'>❤️</span><span onclick='react(this)'>😊</span></div>`;
+    document.getElementById('commentList').prepend(div);
+    saveComment(div.innerHTML);
+    document.getElementById('commentInput').value='';
+  }
+
+  function react(el){ el.textContent += '1'; }
+
+  function saveComment(html){
+    const c = JSON.parse(localStorage.getItem('comments')||'[]');
+    c.unshift(html);
+    localStorage.setItem('comments', JSON.stringify(c));
+  }
+
+  function loadComments(){
+    const c = JSON.parse(localStorage.getItem('comments')||'[]');
+    const list = document.getElementById('commentList');
+    c.forEach(h=>{ const d=document.createElement('div'); d.className='comment'; d.innerHTML=h; list.appendChild(d); });
+  }
+
+  function shareLink(){
+    if (navigator.share) {
+      navigator.share({ title:'Untuk Kamu', text:'Aku bikin ini buat kamu', url:location.href });
+    }
+  }
+
+  loadComments();
+
+  setInterval(()=>{
+    const h=document.createElement('div');
+    h.className='heart'; h.textContent='❤️';
+    h.style.left=Math.random()*100+'vw';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },800);
+</script>
+
+</body>
+</html>
